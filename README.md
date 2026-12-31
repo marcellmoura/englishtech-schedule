@@ -1,26 +1,29 @@
 # EnglishTech Schedule
 
-Estou desenvolvendo este aplicativo para organizar as aulas individuais da EnglishTech, como parte das disciplinas de Programação para Dispositivos Móveis e Projeto Extensionista IV.
+Aplicativo de celular para organizar aulas particulares: agenda, cancelamentos e reposições em um só lugar.
 
-A ideia é reunir a agenda, os cancelamentos e as reposições em um só lugar. Cada pessoa entra com seu perfil e vê as informações que fazem parte da sua rotina.
+![Três telas do aplicativo: a agenda da administração, a do professor e a do aluno](docs/imagens/telas.png)
 
-## O que já funciona
+Fiz este aplicativo para as aulas individuais da EnglishTech, uma escola de inglês, como parte das disciplinas de Programação para Dispositivos Móveis e Projeto Extensionista IV. Está em **versão beta**, e as telas usam dados fictícios.
 
-- Login com perfis de aluno, professor e administrativo.
-- Cadastro de alunos e professores, edição dos dados e controle de acesso.
-- Cadastro e edição de aulas, com verificação de conflito de horários.
-- Aviso de ausência do aluno e cancelamento pelo professor ou administrativo.
-- Agendamento de reposições vinculadas à aula original.
-- Registro de aula realizada ou aluno ausente.
-- Filtros da agenda, histórico de ocorrências, avisos internos e resumo mensal.
+## O que cada pessoa faz
 
-Quando o aluno informa a ausência com pelo menos 24 horas de antecedência, tem direito à reposição. Com menos de 24 horas, a aula é contabilizada. As reposições são organizadas pelo administrativo.
+| Perfil | No aplicativo |
+| --- | --- |
+| Aluno | Vê as próprias aulas e avisa quando vai faltar |
+| Professor | Vê a agenda, cancela aulas e registra se a aula aconteceu ou se o aluno faltou |
+| Administrativo | Cadastra pessoas e aulas, cancela, marca reposições e consulta o histórico |
+
+Todos têm avisos dentro do aplicativo e um resumo mensal.
+
+**A regra da reposição:** quem avisa a falta com pelo menos 24 horas de antecedência tem direito a repor a aula. Com menos de 24 horas, a aula é contabilizada. O sistema também verifica conflito de horários ao marcar uma aula.
 
 ## Tecnologias
 
-O aplicativo usa React Native com Expo e TypeScript. A navegação é feita com React Navigation, e as requisições usam Axios.
+- **Aplicativo:** React Native com Expo, TypeScript, React Navigation e Axios
+- **API:** Node.js, Express e SQLite
 
-A API foi feita com Node.js, Express e SQLite. As regras e os dados ficam no servidor; o aplicativo consulta e envia as alterações pela API.
+As regras e os dados ficam no servidor. O aplicativo consulta e envia as alterações pela API.
 
 ## Como executar
 
@@ -94,6 +97,18 @@ Abra o QR Code no Expo Go e mantenha os dois terminais em execução. Se mudar d
 
 São contas para testar o projeto com dados fictícios. O banco criado pelos seeds fica em `server/data/englishtech.sqlite` e não é enviado ao repositório.
 
+## Testes
+
+```bash
+npm run typecheck
+npm --prefix server run typecheck
+npm test
+npm run test:api
+npm run db:check
+```
+
+O último comando confere a integridade de um banco já criado. Os testes usam dados temporários.
+
 ## Organização
 
 ```text
@@ -110,18 +125,15 @@ server/tests/     Testes da API
 assets/           Imagens e identidade visual
 ```
 
-## Verificações
+## O que falta
 
-```bash
-npm run typecheck
-npm --prefix server run typecheck
-npm test
-npm run test:api
-npm run db:check
-```
+- Testar em Android. Até agora, os testes foram pelo Expo Go no iPhone.
+- Notificações push. Os avisos internos já funcionam.
 
-O último comando confere a integridade de um banco já criado. Os testes usam dados temporários.
+## Licença
 
-## Situação atual
+[MIT](LICENSE). O projeto partiu do modelo inicial da Expo.
 
-O projeto está em versão beta, com testes pelo Expo Go no iPhone. A validação em Android e as notificações push ainda estão pendentes. Os avisos internos já funcionam no aplicativo.
+## Autor
+
+Marcell Moura · [site](https://marcellmoura.github.io) · [LinkedIn](https://www.linkedin.com/in/marcell-moura-397ba8271/)
